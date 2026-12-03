@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Downloader</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="bar">
+  <span class="brand">Downloader</span>
+  <div>
+    <button id="theme" class="ghost" type="button" aria-pressed="false">Dark</button>
+    <button id="quit" class="ghost" type="button">Quit</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Paste a link.<br><span>Get your video.</span></h1>
+    <p>YouTube and Instagram. One link, or one link per line.</p>
+  </section>
+
+  <form id="search" novalidate>
+    <label class="sr-only" for="url">Video links</label>
+    <textarea id="url" rows="1" maxlength="20000" spellcheck="false"
+              placeholder="https://youtu.be/..."></textarea>
+    <div class="actions">
+      <button id="paste" class="secondary" type="button">Paste</button>
+      <button id="find" type="submit">Continue</button>
+    </div>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <div id="skeleton" class="card skeleton" aria-hidden="true" hidden>
+    <div></div><div></div><div></div>
+  </div>
+
+  <section id="result" class="card" aria-labelledby="title" hidden>
+    <div class="media">
+      <img id="thumb" alt="" width="480" height="360">
+      <div>
+        <h2 id="title"></h2>
+        <p id="meta" class="muted"></p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>Quality</legend>
+      <div id="qualities" class="chips"></div>
+      <p class="hint">Sizes are estimates only.</p>
+    </fieldset>
+    <details id="clipbox">
+      <summary>Cut only a part</summary>
+      <div class="times">
+        <label>Start <input id="start" inputmode="numeric" placeholder="0:00" maxlength="9"></label>
+        <label>End <input id="end" inputmode="numeric" placeholder="1:30" maxlength="9"></label>
+      </div>
+      <p class="hint">The full video is downloaded first and then cut, so this takes a little longer.</p>
+    </details>
+    <button id="download" class="wide" type="button">Download</button>
+  </section>
+
+  <section id="queue" aria-labelledby="queue-title" hidden>
+    <h2 id="queue-title">Downloads</h2>
+    <ul id="jobs" class="list"></ul>
+  </section>
+
+  <section aria-labelledby="history-title">
+    <div class="heading">
+      <h2 id="history-title">History</h2>
+      <button id="clear" class="ghost" type="button" hidden>Clear</button>
+    </div>
+    <p id="empty" class="muted">Nothing downloaded yet.</p>
+    <ul id="history" class="list"></ul>
+  </section>
+
+  <footer>Only download your own, Creative Commons or otherwise permitted videos.</footer>
+</main>
+</body>
+</html>

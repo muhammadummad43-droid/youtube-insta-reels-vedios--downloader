@@ -1,0 +1,15 @@
+# Virtual environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated at runtime
+app.log
+.last_update
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
